@@ -55,7 +55,7 @@ namespace PotterWheelFork
                 RenderWorkItem();
             }
 
-            //if the wheel is not spinning or the base mesh is null return
+            //if the wheel is not spinning or the base mesh is null, return
             if (baseMeshRef == null || !ShouldRender) return;
 
             IRenderAPI rpi = api.Render;
