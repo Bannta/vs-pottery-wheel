@@ -1,0 +1,15 @@
+{
+    "type": "code",
+    "modid": "potterwheelfork",
+    "name": "Simple Pottery Wheel",
+    "authors": [
+        "Voltage",
+		"Bannta"
+    ],
+    "description": "Adds a potter wheel for easier clay forming.",
+    "version": "1230.0.0",
+	"side": "Universal",
+    "dependencies": {
+		"game": "1.23.0-pre.1"
+	}
+}

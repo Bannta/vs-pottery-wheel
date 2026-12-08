@@ -1,10 +1,10 @@
-﻿using Vintagestory.API.Common;
+using Vintagestory.API.Common;
 using Vintagestory.GameContent.Mechanics;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Client;
 using System;
 
-namespace SimplePotteryWheel
+namespace PotterWheelFork
 {
     public class ClayWheelRenderer : IRenderer
     {
@@ -19,7 +19,10 @@ namespace SimplePotteryWheel
         private const float spinSpeed = 120;
         private float workItemScale = 0.75f;
 
-        readonly MeshRef baseMeshRef;
+        // MultiTextureMeshRef: the wheel's textures may be spread over several block atlas pages
+        readonly MultiTextureMeshRef baseMeshRef;
+        // matches "renderAlphaTest" in claywheel.json so the *_cover overlays are cut out like in the chunk renderer
+        private const float alphaTest = 0.9f;
         public Matrixf BaseModelMat = new();
 
         int texId;
@@ -32,7 +35,7 @@ namespace SimplePotteryWheel
         {
             api = coreClientAPI;
             this.pos = pos;
-            if (mesh != null) baseMeshRef = coreClientAPI.Render.UploadMesh(mesh);
+            if (mesh != null) baseMeshRef = coreClientAPI.Render.UploadMultiTextureMesh(mesh);
         }
 
         public double RenderOrder
@@ -62,8 +65,7 @@ namespace SimplePotteryWheel
             rpi.GlToggleBlend(true);
 
             IStandardShaderProgram prog = rpi.PreparedStandardShader(pos.X, pos.Y, pos.Z);
-            prog.Tex2D = api.BlockTextureAtlas.AtlasTextures[0].TextureId;
-
+            prog.AlphaTest = alphaTest;
 
             prog.ModelMatrix = BaseModelMat
                 .Identity()
@@ -76,7 +78,8 @@ namespace SimplePotteryWheel
 
             prog.ViewMatrix = rpi.CameraMatrixOriginf;
             prog.ProjectionMatrix = rpi.CurrentProjectionMatrix;
-            rpi.RenderMesh(baseMeshRef);
+            // binds the correct atlas page for each texture used by the mesh
+            rpi.RenderMultiTextureMesh(baseMeshRef, "tex");
             prog.Stop();
 
 

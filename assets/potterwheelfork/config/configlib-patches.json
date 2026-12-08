@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "file": "potterwheelfork.json",
+  "formatting": [
+    {
+      "type": "separator",
+      "title": "Bannta potter wheel (fork) CONFIG",
+      "weight": 1
+    }
+  ],
+  "settings": {
+    "float": {
+	  "POWEREDMULTIPLIER": {
+        "name": "poweredMultiplier",
+        "ingui": "potterwheelfork:poweredMultiplier",
+        "weight": 2,
+        "default": 2.0,
+        "range": { "min": 0.5, "max": 5.0, "step": 0.1 },
+		"step": 0.1,
+		"logarithmic": false
+      }
+    },
+    "integer": {
+      "VOXELSPERUSE": {
+        "name": "voxelsPerUse",
+        "ingui": "potterwheelfork:voxelsPerUse",
+        "weight": 20,
+        "default": 1,
+		"range": { "min": 1, "max": 5 }
+      }
+    },
+    "boolean": {
+		  "HIDEMULIOUTPUTRECIPES": { 
+		  "name": "hideMultiOutputRecipes",
+		  "ingui": "barkcanoe:hideMultiOutputRecipes",
+		  "weight": 30, 
+		  "default": false 
+	  }
+    }
+  }
+}

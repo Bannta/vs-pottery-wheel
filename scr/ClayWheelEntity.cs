@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,7 +13,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Server;
 using Vintagestory.API.Datastructures;
 
-namespace SimplePotteryWheel
+namespace PotterWheelFork
 {
     public class ClayWheelEntity : BlockEntity
     {
@@ -89,7 +89,7 @@ namespace SimplePotteryWheel
             {
                 spinSound = ((IClientWorldAccessor)api.World).LoadSound(new SoundParams()
                 {
-                    Location = new AssetLocation("claywheel:sounds/wood-wheel.ogg"),
+                    Location = new AssetLocation("potterwheelfork:sounds/wood-wheel.ogg"),
                     ShouldLoop = true,
                     Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f),
                     DisposeOnFinish = false,
@@ -397,11 +397,11 @@ namespace SimplePotteryWheel
         internal MeshData GenMesh(string type)
         {
             Block block = Api.World.BlockAccessor.GetBlock(Pos);
-            if (block.Code != "claywheel:claywheel-ns" && block.Code != "claywheel:claywheel-we") return null;
+            if (block.Code != "potterwheelfork:claywheel-ns" && block.Code != "potterwheelfork:claywheel-we") return null;
 
             ITesselatorAPI mesher = ((ICoreClientAPI)Api).Tesselator;
 
-            Shape meshShape = Shape.TryGet(Api, new AssetLocation($"claywheel:shapes/block/claywheel-{type}.json"));
+            Shape meshShape = Shape.TryGet(Api, new AssetLocation($"potterwheelfork:shapes/block/claywheel-{type}.json"));
             mesher.TesselateShape(block, meshShape, out MeshData mesh);
             if (type == "support" && block.LastCodePart() == "we")
             {
@@ -589,6 +589,7 @@ namespace SimplePotteryWheel
             );
         }
 
+        [Obsolete]
         public override void OnReceivedClientPacket(IPlayer player, int packetid, byte[] data)
         {
             if (packetid == (int)EnumClayWheelPacket.CancelSelect)
@@ -608,6 +609,18 @@ namespace SimplePotteryWheel
                 if (recipe == null)
                 {
                     Api.World.Logger.Error($"Client tried to selected clayforming recipe with id {recipeid}, but no such recipe exists!");
+                    return;
+                }
+
+                if (!ClayWheelModSystem.config.IsRecipeAllowed(recipe))
+                {
+                    // disabled by server config: give the clay back and clear the wheel
+                    if (workItemStack != null)
+                    {
+                        Api.World.SpawnItemEntity(workItemStack, Pos.ToVec3d().Add(0.5, 1.0, 0.5));
+                    }
+                    ResetClayWheel();
+                    Api.ModLoader.GetModSystem<ClayWheelModSystem>().ResyncPlayerConfig((IServerPlayer)player);
                     return;
                 }
 
@@ -653,6 +666,7 @@ namespace SimplePotteryWheel
             }
         }
 
+        [Obsolete]
         public override void OnReceivedServerPacket(int packetid, byte[] data)
         {
             base.OnReceivedServerPacket(packetid, data);
@@ -672,6 +686,7 @@ namespace SimplePotteryWheel
 
             List<ClayFormingRecipe> recipes = [.. Api.GetClayformingRecipes()
                 .Where(r => r.Ingredient.SatisfiesAsIngredient(ingredient))
+                .Where(r => ClayWheelModSystem.config.IsRecipeAllowed(r))
                 .OrderBy(r => r.Output.ResolvedItemstack.Collectible.Code)];
             ;
             List<ItemStack> stacks = [.. recipes.Select(r => r.Output.ResolvedItemstack)]

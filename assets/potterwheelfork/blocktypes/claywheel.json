@@ -40,6 +40,9 @@
         ],
         "mechanics": [
             "*-ns"
+        ],
+        "potterwheel": [
+            "*-ns"
         ]
     },
     "drawtype": "json",
@@ -56,6 +59,14 @@
             "rotateY": 90
         }
     },
+	"textures": {
+		"base_cover":{ "base": "potterwheelfork:block/base_cover"},
+		"wheel_cover":{ "base": "potterwheelfork:block/wheel_cover"},
+		"aged-ceramic1": { "base": "potterwheelfork:block/clay/ceramic-dirty"},
+		"cloth-stitched": { "base": "game:block/cloth/cloth-stitched"},
+		"oak1": { "base": "game:block/wood/planks/oak1"},
+		"granite1": { "base": "game:block/stone/rock/granite1"}
+	},	
     "heldTpIdleAnimation": "holdbothhandslarge",
     "heldRightReadyAnimation": "heldblockready",
     "heldTpUseAnimation": "twohandplaceblock",

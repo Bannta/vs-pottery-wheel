@@ -7,7 +7,7 @@ using Vintagestory.API.Util;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
 
-namespace SimplePotteryWheel
+namespace PotterWheelFork
 {
     class ClayWheelBlock : BlockMPBase
     {
@@ -39,7 +39,7 @@ namespace SimplePotteryWheel
                 {
                     new()
                     {
-                        ActionLangCode = "claywheel:blockhelp-claywheel-startclay",
+                        ActionLangCode = "potterwheelfork:blockhelp-claywheel-startclay",
                         HotKeyCode = "shift",
                         MouseButton = EnumMouseButton.Right,
                         Itemstacks = [.. clayStackList],
@@ -54,7 +54,7 @@ namespace SimplePotteryWheel
                     },
                     new()
                     {
-                        ActionLangCode = "claywheel:blockhelp-claywheel-addclay",
+                        ActionLangCode = "potterwheelfork:blockhelp-claywheel-addclay",
                         HotKeyCode = null,
                         MouseButton = EnumMouseButton.Right,
                         Itemstacks = [.. clayStackList],
@@ -77,7 +77,7 @@ namespace SimplePotteryWheel
                     },
                     new()
                     {
-                        ActionLangCode = "claywheel:blockhelp-claywheel-retrieveclay",
+                        ActionLangCode = "potterwheelfork:blockhelp-claywheel-retrieveclay",
                         HotKeyCode = "shift",
                         MouseButton = EnumMouseButton.Right,
                         RequireFreeHand = true,

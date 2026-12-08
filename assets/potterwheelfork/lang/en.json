@@ -1,0 +1,23 @@
+{
+    "game:tabname-claywheel": "Potter Wheel", 
+	"game:groupcode-claywheel": "Potter Wheel",
+	"potterwheelfork:block-claywheel-*": "Potter Wheel",
+    "potterwheelfork:blockhelp-claywheel-startclay": "Start Clay Forming",
+    "potterwheelfork:blockhelp-claywheel-addclay": "Form Clay",
+    "potterwheelfork:blockhelp-claywheel-retrieveclay": "Retrieve Clay",
+	"game:potterwheelfork-quickstart-guide-claywheel": "Potter Wheel Feature",
+	"game:potterwheelfork-quickstart-title-claywheel": "Potter Wheel, How to Use",
+	"game:potterwheelfork-quickstart-text-claywheel": "<font weight='bold' align='center'><a href=\'handbooksearch://canoe\'>Potter Wheel</a></font><br> ",
+	
+	//-- potterwheelfork Config lang --//	
+	"potterwheelfork:Bannta Potter Wheel CONFIG": "Bannta Potter Wheel CONFIG", 
+
+	"potterwheelfork:voxelsPerUse": "controls how many voxels are filled per tick when forming clay (Default 1)",
+	
+	"potterwheelfork:poweredMultiplier": "controls the multiplier applied when the wheel is powered
+	Setting these values too high will cause glitchy behavior, 
+	I recommend keeping it so voxelsPerUse stays below ~20. (Default 2.0)",
+	
+	"potterwheelfork:hideMultiOutputRecipes": "Set to true disables multipule items for a realistic effect (Default false)"
+    
+}

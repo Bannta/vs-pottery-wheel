@@ -1,8 +1,8 @@
-﻿using Vintagestory.API.Client;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 
-namespace SimplePotteryWheel;
+namespace PotterWheelFork;
 
 public class ClayWheelModSystem : ModSystem
 {
@@ -17,16 +17,14 @@ public class ClayWheelModSystem : ModSystem
 
         try
         {
-            config = api.LoadModConfig<ClayWheelModConfig>("potterywheel.json");
-            if (config == null)
-            {
-                config = new ClayWheelModConfig();
-                api.StoreModConfig(config, "potterywheel.json");
-            }
+            config = api.LoadModConfig<ClayWheelModConfig>("potterwheelfork.json");
+            config ??= new ClayWheelModConfig();
+            // re-save so settings added in newer versions show up in existing config files
+            api.StoreModConfig(config, "potterwheelfork.json");
         }
         catch (System.Exception)
         {
-            api.Logger.Error("Could not load potterywheel config, using default values...");
+            api.Logger.Error("Could not load potterwheelfork config, using default values...");
             config = new ClayWheelModConfig();
         }
 
@@ -37,14 +35,14 @@ public class ClayWheelModSystem : ModSystem
         base.StartServerSide(api);
         api.Event.PlayerNowPlaying += OnPlayerNowPlaying;
 
-        channel = api.Network.RegisterChannel("simplepotterywheel");
+        channel = api.Network.RegisterChannel("PotterWheelFork");
         channel.RegisterMessageType<ClayWheelModConfig>();
     }
 
     public override void StartClientSide(ICoreClientAPI api)
     {
         base.StartClientSide(api);
-        channel = api.Network.RegisterChannel("simplepotterywheel");
+        channel = api.Network.RegisterChannel("PotterWheelFork");
         channel.RegisterMessageType<ClayWheelModConfig>();
         (channel as IClientNetworkChannel).SetMessageHandler<ClayWheelModConfig>(OnConfigMessage);
     }
